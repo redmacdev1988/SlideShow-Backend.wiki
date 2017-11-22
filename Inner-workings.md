@@ -95,7 +95,6 @@ Storage is the returned object of multer's diskStorage method. diskStorage takes
 * The second parameter is a function callback where the implementation gives us the file name. We don't need to change the name or manipulate it. So we simply pass it back to the callback to be processed.
 
     var Storage = multer.diskStorage({
-
         destination: function(req, file, callback) {
             callback(null, "./Images");
         },
