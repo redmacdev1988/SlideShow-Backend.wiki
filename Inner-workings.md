@@ -90,9 +90,9 @@ We use multer, a "middleware for handling multipart/form-data, which is primaril
 
 Storage is the returned object of multer's diskStorage method. diskStorage takes 2 function callbacks in order to specify what the user wants. 
 
-* The first parameter is a function callback where we specify to the implementation via callback that we want the destination of the images stored to be in a folder called Image. 
+* The first parameter (destination) is a function callback where we specify to the implementation via callback that we want the destination of the images stored to be in a folder called **Images**. 
 
-* The second parameter is a function callback where the implementation gives us the file name. We don't need to change the name or manipulate it. So we simply pass it back to the callback to be processed.
+* The second parameter (filename) is a function callback where the implementation gives us the file name. We don't need to change the name or manipulate it. So we simply pass it back to the callback to be processed.
 
         var Storage = multer.diskStorage({destination: function(req, file, callback) { 
             callback(null, "./Images");
