@@ -43,7 +43,13 @@ When we want to find/findById/findOneAndUpdate/remove for a pictorial, we do so 
 
 ### Redirecting to Confirmation Pages
 
-Say after 
+Say after we saved a new pictorial, we want to bring the user to a new page. This is done by sending a web page with the response object to be rendered on the client side. We specify what page we want to the user to see by using **ejs** templating. We specify which folder has these templates.  
+
+    app.set('view engine', 'ejs');
+    app.engine('html', require('ejs').renderFile);
+    app.set('views', __dirname + '/views');
+
+Then we use them via the render method on the response object. The parameters identify the location of the template, and pass the dictionary of data through.
 
     exports.create_a_pictorial = function(req, res) {
         // code
@@ -52,5 +58,7 @@ Say after
             res.render( 'admin/pictorial-created.html', { status: "successfully uploaded"} );
         });
     };
+
+pictorial-created.html file is then rendered on the client side. In order to use the data we passed through
 
 
