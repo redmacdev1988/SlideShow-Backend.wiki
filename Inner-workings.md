@@ -75,7 +75,11 @@ Express can serve up files in a designated folder:
 
     app.use(express.static('Images'));
 
-In this example, the folder Images will be a place where others can access its resources.
+On our server side, the folder "Images" will be a place where images are kept, and served up by Express. These images are uploaded by users. Different client apps will have image urls in hand, and want to download and use those images back to the user.
+
+For example, once a browser tries to access "http://xxx.1xx.8x.2x1/beijing-12-2013.jpg", it will come to our server, look in Images folder, and will try to locate the file "beijing-12-2013.jpg". Once the file is found, the browser will then proceed to download it. 
+
+### But how we upload Images into that folder in the first place?
 
 We use multer, a "middleware for handling multipart/form-data, which is primarily used for uploading files." This is for letting users upload their images onto the server.
 
