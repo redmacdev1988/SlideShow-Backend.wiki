@@ -59,6 +59,9 @@ Then we use them via the render method on the response object. The parameters id
         });
     };
 
-pictorial-created.html file is then rendered on the client side. In order to use the data we passed through
+**pictorial-created.html** file is then rendered on the client side. In order to use the data we passed through
+we use this templating to generate HTML markup with plain JavaScript like so:
+<h1>Pictorial created: <%= status %></h1>
 
+Thus, this is how we can use templating to have the browser redirect and render web pages.
 
