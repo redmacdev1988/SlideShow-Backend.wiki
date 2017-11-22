@@ -41,5 +41,16 @@ When we want to find/findById/findOneAndUpdate/remove for a pictorial, we do so 
 
 
 
+### Redirecting to Confirmation Pages
+
+Say after 
+
+    exports.create_a_pictorial = function(req, res) {
+        // code
+        new_pictorial.save(function(err, pictorial) {
+            // code 
+            res.render( 'admin/pictorial-created.html', { status: "successfully uploaded"} );
+        });
+    };
 
 
