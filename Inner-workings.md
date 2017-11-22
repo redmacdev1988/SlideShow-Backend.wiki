@@ -1,5 +1,10 @@
 We use Node JS on the backend. It connects to a MongoDB database.
 
+We use **express** to route web requests on urls paths to function handlers. Specifically, we use express to receive web requests, then route them to our controller for processing, and thus, make changes to the mongo db accordingly. 
+
+We use **bodyParser** to parse the data from the request object's body property. In other words, it "parse incoming request bodies in a middleware before your handlers, available under the req.body property".
+
+
 ### Model
 
 We first start off by defining the model. 
