@@ -6,7 +6,7 @@ We use **bodyParser** to parse the data from the request object's body property.
 
 An example can be seen [here](http://shanghaiseagull.com/index.php/2017/11/21/using-request-object-to-make-web-requests/)
 
-### Model
+# Model
 
 We first start off by defining the model. 
 
@@ -18,7 +18,7 @@ We first start off by defining the model.
 
 We denote this model with the name **Pictorial**.
 
-### Routes
+# Routes
 
 When the browser makes request such as GET on a certain url, we catch them. For example if a front end app makes a GET request on url /pictorials/beijing-tower, it will hit:
 
@@ -29,7 +29,7 @@ which means node/express will route this request to function pictorialList.read_
 
     var pictorialList = require('../controllers/pictorialController');
 
-### Controller
+# Controller
 
 In our controller class, we implement functions that handles the web requests. New pictorials are created with data parameters from the body. This signifies that we allocate Pictorial model object on the heap, and then we call method save in order to create this data in the database.
 
@@ -44,7 +44,7 @@ When we want to find/findById/findOneAndUpdate/remove for a pictorial, we do so 
 
 
 
-### Redirecting to Confirmation Pages
+# Redirecting to Confirmation Pages
 
 Say after we saved a new pictorial, we want to bring the user to a new page. This is done by sending a web page with the response object to be rendered on the client side. We specify what page we want to the user to see by using **ejs** templating. We specify which folder has these templates.  
 
@@ -69,7 +69,7 @@ we use this templating to generate HTML markup with plain JavaScript like so:
 
 Thus, this is how we can use templating to have the browser redirect and render web pages.
 
-### Uploading Images
+# Uploading Images
 
 Express can serve up files in a designated folder:
 
