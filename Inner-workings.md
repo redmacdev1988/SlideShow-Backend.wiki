@@ -69,3 +69,46 @@ we use this templating to generate HTML markup with plain JavaScript like so:
 
 Thus, this is how we can use templating to have the browser redirect and render web pages.
 
+### Uploading Images
+
+Express can serve up files in a designated folder:
+
+    app.use(express.static('Images'));
+
+In this example, the folder Images will be a place where others can access its resources.
+
+We use multer, a "middleware for handling multipart/form-data, which is primarily used for uploading files." This is for letting users upload their images onto the server.
+
+    var multer = require('multer');
+
+We first call multer with a parameter of storage. 
+
+    var upload = multer({ storage: Storage }).array("imgUploader", 1); //Field name and max count
+
+where Storage is the returned object of multer's diskStorage method. diskStorage takes 2 function callbacks in order to specify what the user wants. 
+
+* The first parameter is a function callback where we specify to the implementation via callback that we want the destination of the images stored to be in a folder called Image. 
+
+* The second parameter is a function callback where the implementation gives us the file name. We don't need to change the name or manipulate it. So we simply pass it back to the callback to be processed.
+
+    var Storage = multer.diskStorage({
+
+        destination: function(req, file, callback) {
+            callback(null, "./Images");
+        },
+
+        filename: function(req, file, callback) {
+            // other code
+            callback(null, file.originalname);
+        }
+ });
+
+ 
+
+
+    exports.upload_a_pictorial = function(req, res) {
+        upload(req, res, function(err) {
+        // other code
+        res.render( 'admin/imagesaved.html', { status: "successfully uploaded", filename: gFileName } );
+       });
+    };
