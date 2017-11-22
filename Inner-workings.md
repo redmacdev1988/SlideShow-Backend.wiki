@@ -21,7 +21,18 @@ which means node/express will route this request to function pictorialList.read_
 
     var pictorialList = require('../controllers/pictorialController');
 
-### 
+### Controller
+
+In our controller class, we implement functions that handles the web requests. New pictorials are created with data parameters from the body. This signifies that we allocate Pictorial model object on the heap, and then we call method save in order to create this data in the database.
+
+    var new_pictorial = new Pictorial(req.body);
+    new_pictorial.save(function(err, pictorial) {
+        ...
+    }
+
+When we want to find/findById/findOneAndUpdate/remove for a pictorial, we do so on the standard model returned by mongoose's model method.
+
+    Pictorial = mongoose.model('Pictorial');
 
 
 
