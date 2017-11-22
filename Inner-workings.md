@@ -81,11 +81,10 @@ We use multer, a "middleware for handling multipart/form-data, which is primaril
 
     var multer = require('multer');
 
-We first call multer with a parameter of storage. 
 
-    var upload = multer({ storage: Storage }).array("imgUploader", 1); //Field name and max count
+### 1. create a storage object
 
-where Storage is the returned object of multer's diskStorage method. diskStorage takes 2 function callbacks in order to specify what the user wants. 
+Storage is the returned object of multer's diskStorage method. diskStorage takes 2 function callbacks in order to specify what the user wants. 
 
 * The first parameter is a function callback where we specify to the implementation via callback that we want the destination of the images stored to be in a folder called Image. 
 
@@ -101,10 +100,17 @@ where Storage is the returned object of multer's diskStorage method. diskStorage
             // other code
             callback(null, file.originalname);
         }
- });
+    });
 
- 
+### 2. then use it to create a multer object
 
+Once you specify how you want to store the file AND name the file name (filename) via callback functions, you then pass it into the "storage" property when constructing a Multer object. 
+
+A multer object is returned and we have to specify to which uploader we want to apply them for. We are only dealing with 1 image, so we specify that the uploader's name is imgUploader, and that the max number of attachment(s) is only 1.
+
+    var upload = multer({ storage: Storage }).array("imgUploader", 1); //Field name and max count
+
+then we simply call the function. 
 
     exports.upload_a_pictorial = function(req, res) {
         upload(req, res, function(err) {
