@@ -17,7 +17,12 @@ When the browser makes request such as GET on a certain url, we catch them. For 
     app.route('/pictorials/:pictorialId')
     .get(pictorialList.read_a_pictorial)
 
-which means node/express will route this request to function pictorialList.read_a_pictorial
+which means node/express will route this request to function pictorialList.read_a_pictorial. pictorialList is simply a variable that denotes all the exported functions for use in the pictorialControlelr.js file.
+
+    var pictorialList = require('../controllers/pictorialController');
+
+### 
+
 
 
 
