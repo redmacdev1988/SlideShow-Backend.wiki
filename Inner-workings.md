@@ -10,7 +10,7 @@ An example can be seen [here](http://shanghaiseagull.com/index.php/2017/11/21/us
 
 We first start off by defining the model. 
 
-* Our pictorial should have a **name**, which a unique string id that identifies us. For example, there can only be one pictorial with the name "beijing-tower".
+* Our pictorial is identified by a **name**, which is a unique string id. For example, there can only be one pictorial with the name "beijing-tower".
 
 * A **fileName**, is the unique id with an extension appended to it. If a pictorial has the unique id "beijing-tower", then its fileName would be beijing-tower.jpg, or beijing-tower.png
 
