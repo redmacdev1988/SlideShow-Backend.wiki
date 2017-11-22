@@ -4,7 +4,7 @@ We use **express** to route web requests on urls paths to function handlers. Spe
 
 We use **bodyParser** to parse the data from the request object's body property. In other words, it "parse incoming request bodies in a middleware before your handlers, available under the req.body property".
 
-how-to can be seen [here](http://shanghaiseagull.com/index.php/2017/11/21/using-request-object-to-make-web-requests/)
+An example can be seen [here](http://shanghaiseagull.com/index.php/2017/11/21/using-request-object-to-make-web-requests/)
 
 ### Model
 
